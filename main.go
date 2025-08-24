@@ -18,25 +18,43 @@ func distance(a, b face.Descriptor) float64 {
 	return math.Sqrt(sum)
 }
 
+func NormalizeTo01(value int64) float64 {
+	if value < 0 {
+		value = 0
+	} else if value > 100 {
+		value = 100
+	}
+	return float64(value) / 100.0
+}
+
+func DenormalizeTo100(value float64) int {
+	if value < 0 {
+		value = 0
+	} else if value > 1 {
+		value = 1
+	}
+	return int(value * 100)
+}
+
 func main() {
 	if len(os.Args) < 3 {
 		fmt.Println("Usage: tiny-facematch <image1.jpg> <image2.jpg> [distance]")
 		os.Exit(1)
 	}
 
-	min_distance := 0.6
+	var min_distance int64 = 60
 
 	if len(os.Args) > 3 {
-		convDist, err := strconv.ParseFloat(os.Args[3], 64)
+		convDist, err := strconv.ParseInt(os.Args[3], 10, 64)
 		if err != nil {
-			fmt.Println("Distance should either be integer or float")
+			fmt.Println("Distance should be number")
 			return
 		}
 
 		min_distance = convDist
 
-		if min_distance > 1 || min_distance < 0 {
-			fmt.Println("Distance should not be greater than 1 or less than 0 (Hint: Use floating point number)")
+		if min_distance > 100 || min_distance < 0 {
+			fmt.Println("Distance should not be greater than 100 or less than 0")
 			return
 		}
 	}
@@ -75,9 +93,9 @@ func main() {
 
 	dist := distance(descs1[0].Descriptor, descs2[0].Descriptor)
 
-	fmt.Printf("Minimum Validity Distance: %.4f\n", min_distance)
-	fmt.Printf("Distance: %.4f\n", dist)
-	if dist < min_distance {
+	fmt.Printf("Minimum Distance Boundary: %d\n", min_distance)
+	fmt.Printf("Detected Distance: %d\n", DenormalizeTo100(dist))
+	if dist < NormalizeTo01(min_distance) {
 		fmt.Println("✅ Faces match (likely same person)")
 	} else {
 		fmt.Println("❌ Faces do NOT match")

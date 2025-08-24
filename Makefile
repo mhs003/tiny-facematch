@@ -5,6 +5,7 @@ MODELS_DIR = ./models
 
 .PHONY: dl-models build test clean
 
+all: clean dl-models build
 
 dl-models:
 	@echo "Downloading models..."

@@ -26,6 +26,6 @@ make test
 # or
 ./tiny-facematch ./images/face02.jpg ./images/face03.jpg
 
-# specify distance boundary (0 < distance < 1)
-./tiny-facematch ./images/face02.jpg ./images/face03.jpg 0.7
+# specify distance boundary (distance = match distance between two faces | less distance means more accurate match)
+./tiny-facematch ./images/face02.jpg ./images/face03.jpg 70
 ```
